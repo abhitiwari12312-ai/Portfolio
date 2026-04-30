@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#111827] text-white overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@theme {
+  --animate-shimmer: shimmer 2s infinite;
+  @keyframes shimmer {
+    0% { transform: translateX(-150%) skewX(-12deg); }
+    100% { transform: translateX(250%) skewX(-12deg); }
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.02] border border-white/5 backdrop-blur-md rounded-2xl;
+  }
+  
+  .glass-nav {
+    @apply bg-[#0B0D17]/80 backdrop-blur-md border-b border-white/5;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-medium hover:opacity-90 transition-opacity;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-2.5 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 transition-colors;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
